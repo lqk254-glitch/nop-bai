@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nộp bài Writing & Speaking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#e7eef7;--bg2:#f2ecf9;--card:#fff;--glass:rgba(255,255,255,.66);
+  --ink:#15151a;--muted:#6d6c78;--line:#e8e5ef;--dark:#121216;
+  --lav:#e4d6f8;--sky:#d2e8f4;--mint:#d3efd5;--pink:#f8d8e1;--butter:#f8e8a6;
+  --rt:#8457c6;--ok:#36a165;--bad:#d24f6b;
+  --shadow:0 24px 60px -30px rgba(40,25,90,.35);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg1:#14131a;--bg2:#1b1724;--card:#201d29;--glass:rgba(32,29,41,.7);
+  --ink:#f1eff7;--muted:#a6a3b4;--line:#34303f;--dark:#0b0b0e;
+  --lav:#3b3054;--sky:#22394b;--mint:#224331;--pink:#4b2b37;--butter:#4b4122;
+  --rt:#b58cf0;--ok:#6fd49b;--bad:#ff8aa3;--shadow:0 24px 60px -30px rgba(0,0,0,.7);
+}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{background:var(--bg2)}
+body{font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);min-height:100vh;overflow-x:clip;
+  background:radial-gradient(600px 380px at 0% 0%,var(--sky),transparent 70%),radial-gradient(600px 380px at 100% 0%,var(--lav),transparent 70%),linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 48px;display:grid;gap:16px}
+.top{background:var(--dark);color:#fff;border-radius:28px;padding:12px 14px 12px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 40px -22px rgba(20,10,50,.6);flex-wrap:wrap}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#e4d6f8,#f8d8e1 55%,#f8e8a6);display:grid;place-items:center;color:#121216;font:900 18px "Zen Maru Gothic","Be Vietnam Pro",system-ui,sans-serif;flex:none}
+.top h1{margin:0;font-size:1.12rem;font-weight:800;letter-spacing:-.02em;flex:1;white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:#ffffff14;border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.hello{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:999px;padding:8px 18px 8px 8px;width:fit-content;max-width:100%;box-shadow:var(--shadow);font-weight:600}
+.hello .av{width:32px;height:32px;font-size:14px}
+.card{border-radius:30px;padding:22px clamp(16px,3.5vw,28px);display:grid;gap:14px}
+.c1{background:var(--sky)}.c2{background:var(--lav)}.c3{background:var(--mint)}.c4{background:var(--card);box-shadow:var(--shadow)}
+.h{display:flex;align-items:center;gap:10px;margin:0;font-size:1.15rem;font-weight:800;letter-spacing:-.01em}
+.h::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--rt);flex:none}
+.h small{margin-left:auto;font-size:.8rem;font-weight:600;color:var(--muted)}
+.hint{margin:-6px 0 0;color:var(--muted);font-size:.9rem}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{appearance:none;border:1.5px solid transparent;background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;font:600 .95rem "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;transition:transform .15s,background .15s}
+.pill:hover{transform:translateY(-1px)}
+.pill:focus-visible,.btn:focus-visible,.topic:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--rt);outline-offset:2px}
+.pill.on{background:var(--dark);color:#fff}
+.names .pill{background:rgba(255,255,255,.7)}
+.names .pill.on{background:var(--dark);color:#fff}
+@media (prefers-color-scheme:dark){.names .pill{background:rgba(255,255,255,.08)}.pill.on,.names .pill.on{background:#f1eff7;color:#121216}}
+.empty{color:var(--muted);font-size:.92rem;padding:4px 2px}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.topic{appearance:none;text-align:left;border:0;border-radius:18px;padding:12px 14px;background:rgba(255,255,255,.72);color:var(--ink);font:600 .95rem/1.35 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;min-height:52px;transition:transform .15s}
+@media (prefers-color-scheme:dark){.topic{background:rgba(255,255,255,.07)}}
+.topic:hover{transform:translateY(-1px)}
+.topic.on{background:var(--dark);color:#fff}
+@media (prefers-color-scheme:dark){.topic.on{background:#f1eff7;color:#121216}}
+.other{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=text],textarea{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:12px 14px;font:16px "Be Vietnam Pro",system-ui,sans-serif}
+textarea{min-height:84px;resize:vertical}
+.seg{display:inline-flex;background:var(--dark);border-radius:999px;padding:4px;gap:4px;width:fit-content}
+.seg button{appearance:none;border:0;background:transparent;color:#fff;border-radius:999px;padding:9px 18px;min-height:40px;font:700 .92rem "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}
+.seg button.on{background:var(--mint);color:#121216}
+@media (prefers-color-scheme:dark){.seg button.on{background:#d3efd5}}
+.rec{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:rgba(255,255,255,.6);border-radius:24px;padding:18px}
+@media (prefers-color-scheme:dark){.rec{background:rgba(255,255,255,.05)}}
+.big{width:96px;height:96px;border-radius:50%;border:0;background:var(--dark);color:#fff;cursor:pointer;display:grid;place-items:center;position:relative;transition:transform .15s}
+.big:hover{transform:scale(1.03)}
+.big svg{width:38px;height:38px}
+.big.live{background:var(--bad)}
+.big.live::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid var(--bad);opacity:.5;animation:pulse 1.4s infinite}
+@keyframes pulse{from{transform:scale(.92);opacity:.6}to{transform:scale(1.18);opacity:0}}
+.timer{font:900 clamp(2rem,6vw,2.8rem)/1 "Zen Maru Gothic","Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.status{color:var(--muted);font-weight:600;font-size:.92rem;margin-top:4px}
+.meter{display:flex;gap:4px;align-items:flex-end;height:30px;margin-top:10px}
+.meter i{flex:1;max-width:10px;border-radius:6px;background:var(--rt);opacity:.35;height:12%;transition:height .08s}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;min-height:44px;font:700 .93rem "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.main{background:var(--dark);color:#fff;border-color:transparent}
+@media (prefers-color-scheme:dark){.btn.main{background:#f1eff7;color:#121216}}
+.btn.xl{min-height:58px;padding:14px 30px;font-size:1.05rem;width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.prep{background:var(--butter);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.9rem}
+audio{width:100%;height:44px}
+.drop{border:2px dashed color-mix(in srgb,var(--ink) 25%,transparent);border-radius:24px;padding:26px 18px;text-align:center;background:rgba(255,255,255,.5);cursor:pointer;display:grid;gap:6px;justify-items:center}
+@media (prefers-color-scheme:dark){.drop{background:rgba(255,255,255,.04)}}
+.drop.over{background:var(--card)}
+.drop b{font-size:1.02rem}
+.drop span{color:var(--muted);font-size:.88rem}
+.sum{display:grid;gap:6px}
+.sum div{display:flex;gap:10px;background:color-mix(in srgb,var(--lav) 55%,transparent);border-radius:14px;padding:9px 14px;font-size:.93rem}
+.sum div b{flex:none;width:76px;color:var(--muted);font-weight:600}
+.sum div span{font-weight:700;overflow-wrap:anywhere}
+.msg{border-radius:18px;padding:12px 16px;font-weight:600;font-size:.93rem}
+.msg.err{background:var(--pink);color:var(--ink)}
+.msg.info{background:var(--butter)}
+.bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b48ce8,#f2a7bd);transition:width .3s}
+.done{text-align:center;justify-items:center;padding:34px 22px}
+.done .tick{width:78px;height:78px;border-radius:50%;background:var(--mint);display:grid;place-items:center;animation:pop .45s ease}
+.done .tick svg{width:40px;height:40px;stroke:var(--ok)}
+.done h2{margin:6px 0 0;font:900 1.6rem "Zen Maru Gothic","Be Vietnam Pro",system-ui,sans-serif}
+.done p{margin:0;color:var(--muted)}
+@keyframes pop{0%{transform:scale(.5)}70%{transform:scale(1.1)}100%{transform:scale(1)}}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:3px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+[hidden]{display:none!important}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sk{appearance:none;border:2px solid transparent;border-radius:22px;padding:14px 16px;text-align:left;cursor:pointer;color:var(--ink);font:700 1rem/1.3 "Be Vietnam Pro",system-ui,sans-serif;display:grid;gap:2px;transition:transform .15s}
+.sk small{font-weight:500;font-size:.82rem;color:var(--muted)}
+.sk:hover{transform:translateY(-1px)}
+.sk.sp{background:var(--sky)}.sk.wr{background:var(--butter)}
+.sk.on{border-color:var(--dark);box-shadow:0 10px 24px -14px rgba(20,10,50,.5)}
+@media (prefers-color-scheme:dark){.sk.on{border-color:#f1eff7}}
+.essay{min-height:260px;line-height:1.6}
+.wc{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.wc b{font:900 1.3rem "Zen Maru Gothic","Be Vietnam Pro",system-ui,sans-serif}
+.goal{background:rgba(255,255,255,.7);border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:700}
+.goal.ok{background:var(--mint);color:var(--ink)}
+@media (prefers-color-scheme:dark){.goal{background:rgba(255,255,255,.08)}}
+.flist{display:grid;gap:6px}
+.fi{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.7);border-radius:16px;padding:8px 10px}
+@media (prefers-color-scheme:dark){.fi{background:rgba(255,255,255,.06)}}
+.fi img{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none}
+.fi .ic{width:44px;height:44px;border-radius:10px;background:var(--lav);display:grid;place-items:center;font-weight:800;font-size:.75rem;flex:none}
+.fi span{flex:1;font-weight:600;font-size:.9rem;overflow-wrap:anywhere}
+.fi button{appearance:none;border:0;background:transparent;color:var(--muted);font-size:1.2rem;cursor:pointer;width:36px;height:36px;border-radius:50%}
+.c3.w{background:color-mix(in srgb,var(--butter) 70%,var(--card))}
+@media (max-width:480px){.tag{display:none}}
+@media (max-width:600px){.rec{grid-template-columns:1fr;justify-items:center;text-align:center}.meter{justify-content:center}.top h1{font-size:1rem}.topics{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="av">話</div>
+    <h1>Nộp bài</h1>
+    <div class="chips"><span class="chip tag">Writing · Speaking</span><span class="chip" id="chipCount">Đang tải…</span></div>
+  </header>
+
+  <div id="loadMsg" class="msg info">Đang tải danh sách lớp và đề…</div>
+
+  <main id="form" hidden style="display:grid;gap:16px">
+    <section class="card c1">
+      <h2 class="h">Bạn là ai? <small>Bước 1</small></h2>
+      <div class="pills" id="classes" role="group" aria-label="Lớp"></div>
+      <div class="pills names" id="names" role="group" aria-label="Học sinh"><div class="empty">Chọn lớp trước, rồi bấm vào tên của bạn.</div></div>
+    </section>
+
+    <section class="card c2">
+      <h2 class="h">Bạn nộp bài gì? <small>Bước 2</small></h2>
+      <div class="skills" role="group" aria-label="Kỹ năng">
+        <button type="button" class="sk sp on" data-s="Speaking">🎙 Speaking / Đọc bài<small>Ghi âm hoặc gửi file ghi âm</small></button>
+        <button type="button" class="sk wr" data-s="Writing">✍️ Writing<small>Gõ bài, chụp ảnh hoặc gửi file</small></button>
+      </div>
+      <div class="pills" id="parts" role="group" aria-label="Part"></div>
+      <div class="topics" id="topics"></div>
+      <div class="other">
+        <input type="text" id="otherTopic" placeholder="Bài khác? Gõ tên bài ở đây" maxlength="300" aria-label="Đề khác">
+      </div>
+    </section>
+
+    <section class="card c3" id="step3">
+      <h2 class="h" id="h3">Ghi âm hoặc tải file <small>Bước 3</small></h2>
+      <div id="speakBox" style="display:grid;gap:14px">
+      <div class="seg" role="tablist">
+        <button type="button" id="tabRec" class="on" role="tab">🎙 Ghi âm</button>
+        <button type="button" id="tabUp" role="tab">⬆ Tải file</button>
+      </div>
+
+      <div id="paneRec" style="display:grid;gap:12px">
+        <div class="rec">
+          <button type="button" class="big" id="recBtn" aria-label="Bắt đầu ghi âm">
+            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          </button>
+          <div>
+            <div class="timer" id="timer">0:00</div>
+            <div class="status" id="recStatus">Bấm nút tròn để bắt đầu nói.</div>
+            <div class="meter" id="meter"></div>
+          </div>
+        </div>
+        <div class="row" id="prepRow">
+          <button type="button" class="btn" id="prepBtn">⏳ Chuẩn bị 1 phút (Part 2)</button>
+          <span class="prep" id="prepTxt" hidden></span>
+        </div>
+        <div id="recPreview" hidden style="display:grid;gap:8px">
+          <audio id="recAudio" controls></audio>
+          <div class="row"><button type="button" class="btn" id="redoBtn">↺ Ghi lại</button></div>
+        </div>
+      </div>
+
+      <div id="paneUp" hidden style="display:grid;gap:10px">
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept="audio/*,video/mp4,.m4a,.mp3,.wav,.aac,.ogg,.webm" hidden>
+          <b>Bấm để chọn file ghi âm</b>
+          <span>hoặc kéo thả vào đây · m4a, mp3, wav… tối đa 25 MB</span>
+        </label>
+        <div id="upPreview" hidden style="display:grid;gap:6px">
+          <div class="status" id="upName"></div>
+          <audio id="upAudio" controls></audio>
+        </div>
+      </div>
+      </div>
+
+      <div id="writeBox" hidden style="display:grid;gap:14px">
+        <div class="seg" role="tablist">
+          <button type="button" id="tabType" class="on" role="tab">⌨ Gõ bài</button>
+          <button type="button" id="tabFile" role="tab">📷 Ảnh / file</button>
+        </div>
+        <div id="paneType" style="display:grid;gap:10px">
+          <textarea id="essay" class="essay" placeholder="Gõ hoặc dán bài viết của bạn vào đây…" aria-label="Bài viết"></textarea>
+          <div class="wc"><b id="wcN">0</b><span class="status" style="margin:0">chữ</span><span class="goal" id="wcGoal" hidden></span></div>
+        </div>
+        <div id="paneFile" hidden style="display:grid;gap:10px">
+          <label class="drop" id="wdrop">
+            <input type="file" id="wfile" accept="image/*,.pdf,.doc,.docx,.txt" multiple hidden>
+            <b>Chụp ảnh bài viết tay hoặc chọn file</b>
+            <span>ảnh, Word, PDF · chọn được nhiều ảnh · tổng tối đa 25 MB</span>
+          </label>
+          <div class="flist" id="flist"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card c4">
+      <h2 class="h">Kiểm tra & nộp <small>Bước 4</small></h2>
+      <div class="sum">
+        <div><b>Học sinh</b><span id="sName">—</span></div>
+        <div><b>Đề</b><span id="sTopic">—</span></div>
+        <div><b>Bài nói</b><span id="sAudio">—</span></div>
+      </div>
+      <textarea id="note" maxlength="500" placeholder="Lời nhắn cho thầy (không bắt buộc)"></textarea>
+      <div id="err" class="msg err" hidden></div>
+      <div id="prog" hidden style="display:grid;gap:6px"><div class="bar"><i id="progBar"></i></div><div class="status" id="progTxt">Đang gửi bài…</div></div>
+      <button type="button" class="btn main xl" id="submitBtn" disabled>Nộp bài cho thầy</button>
+    </section>
+  </main>
+
+  <section class="card c4 done" id="done" hidden>
+    <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+    <h2>Nộp xong rồi!</h2>
+    <p id="doneTxt"></p>
+    <button type="button" class="btn main" id="againBtn">Nộp thêm bài khác</button>
+  </section>
+</div>
+
+<script>
+/* Gọi Apps Script qua fetch (không gửi cookie Google) để tránh lỗi "không thể mở tệp" khi đăng nhập nhiều tài khoản. */
+var API_URL = 'https://script.google.com/macros/s/AKfycbxXqFXkmSqyOncy9UlWi8J5Qefhp-wz1DyR_4gQtgViaHT1unKaOnZpjIcdNSKz8KxF/exec';
+(function(){
+  function call(fn, args, ok, no){
+    fetch(API_URL, {method:'POST', credentials:'omit', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn: fn, args: args})})
+      .then(function(r){ if (!r.ok) throw new Error('Máy chủ trả lỗi ' + r.status); return r.json(); })
+      .then(function(j){ if (j && j.ok) { ok && ok(j.result); } else { no && no(new Error((j && j.error) || 'Lỗi máy chủ')); } })
+      .catch(function(e){ no && no(new Error(e && e.message && e.message.indexOf('Máy chủ') === 0 ? e.message : 'Mất kết nối mạng. Kiểm tra mạng rồi thử lại')); });
+  }
+  function runner(ok, no){
+    return new Proxy({}, {get: function(_, k){
+      if (k === 'withSuccessHandler') return function(f){ return runner(f, no); };
+      if (k === 'withFailureHandler') return function(f){ return runner(ok, f); };
+      return function(){ call(k, Array.prototype.slice.call(arguments), ok, no); };
+    }});
+  }
+  window.google = {script: {get run(){ return runner(null, null); }}};
+})();
+</script>
+<script>
+window.onerror=function(m,u,l,c){var e=document.getElementById('loadMsg');if(e){e.className='msg err';e.hidden=false;e.textContent='Lỗi trang: '+m+' (dòng '+l+':'+c+')';}};
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MAX = 25 * 1024 * 1024;
+const st = {cfg:null, cls:'', name:'', skill:'Speaking', part:'', topic:'', mode:'rec', blob:null, mime:'', ext:'', dur:0, fileName:'', wmode:'type', files:[]};
+let rec = null, stream = null, chunks = [], t0 = 0, tick = null, raf = null, prepT = null;
+
+const fmt = s => Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+const store = (k,v) => { try { v === undefined ? localStorage.getItem(k) : localStorage.setItem(k,v); } catch(e){} };
+const load = k => { try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } };
+
+$('meter').innerHTML = Array.from({length:18}, () => '<i></i>').join('');
+
+function renderClasses(){
+  const cls = Object.keys(st.cfg.classes);
+  $('classes').innerHTML = cls.map(c => `<button type="button" class="pill${c===st.cls?' on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  const list = st.cfg.classes[st.cls] || [];
+  $('names').innerHTML = st.cls ? list.map(n => `<button type="button" class="pill${n===st.name?' on':''}" data-n="${esc(n)}">${esc(n)}</button>`).join('')
+    : '<div class="empty">Chọn lớp trước, rồi bấm vào tên của bạn.</div>';
+}
+function forClass(t){
+  if ((t.skill || 'Speaking') !== st.skill) return false;
+  if (!t.for) return true;
+  return t.for.split(',').map(x => x.trim()).filter(Boolean).some(x => st.cls.includes(x));
+}
+function renderTopics(){
+  if (!st.cls){ $('parts').innerHTML = ''; $('topics').innerHTML = '<div class="empty">Chọn lớp ở Bước 1 để thấy đề của lớp mình.</div>'; $('prepRow').hidden = true; return; }
+  const mine = st.cfg.topics.filter(forClass);
+  const parts = [...new Set(mine.map(t => t.part))];
+  if (!parts.includes(st.part)) st.part = parts[0] || '';
+  $('parts').innerHTML = parts.map(p => `<button type="button" class="pill${p===st.part?' on':''}" data-p="${esc(p)}">${esc(p)}</button>`).join('');
+  const ts = mine.filter(t => t.part === st.part);
+  $('topics').innerHTML = ts.length ? ts.map(t => `<button type="button" class="topic${t.title===st.topic?' on':''}" data-t="${esc(t.title)}">${esc(t.title)}</button>`).join('')
+    : '<div class="empty">Chưa có đề cho phần này.</div>';
+  $('prepRow').hidden = st.skill !== 'Speaking' || !/2/.test(st.part);
+  goal();
+}
+const words = t => { t = t.trim(); return t ? t.split(new RegExp('\\s+')).length : 0; };
+function hasWork(){ return st.skill === 'Speaking' ? !!st.blob : (st.wmode === 'type' ? words($('essay').value) > 0 : st.files.length > 0); }
+function summary(){
+  $('sName').textContent = st.name ? `${st.name} · ${st.cls}` : '—';
+  $('sTopic').textContent = st.topic ? `${st.skill === 'Writing' ? 'Writing · ' : ''}${st.part} · ${st.topic}` : '—';
+  let a = '—';
+  if (st.skill === 'Speaking' && st.blob) a = (st.mode==='rec' ? `Ghi âm ${fmt(st.dur)}` : st.fileName) + ` · ${(st.blob.size/1048576).toFixed(1)} MB`;
+  if (st.skill === 'Writing') a = st.wmode === 'type' ? (words($('essay').value) ? `Bài gõ · ${words($('essay').value)} chữ` : '—') : (st.files.length ? `${st.files.length} file / ảnh` : '—');
+  $('sAudio').textContent = a;
+  $('submitBtn').disabled = !(st.name && st.topic && hasWork());
+}
+function goal(){
+  const n = words($('essay').value); $('wcN').textContent = n;
+  const g = /1/.test(st.part) ? 150 : /2/.test(st.part) ? 250 : 0;
+  $('wcGoal').hidden = !g || st.skill !== 'Writing';
+  if (g){ $('wcGoal').textContent = n >= g ? `✓ đủ ${g} chữ` : `cần ít nhất ${g} chữ`; $('wcGoal').classList.toggle('ok', n >= g); }
+}
+function setSkill(k){
+  if (rec) return;
+  st.skill = k; st.part = ''; st.topic = ''; $('otherTopic').value = '';
+  document.querySelectorAll('.sk').forEach(b => b.classList.toggle('on', b.dataset.s === k));
+  $('speakBox').hidden = k !== 'Speaking'; $('writeBox').hidden = k !== 'Writing';
+  $('step3').classList.toggle('w', k === 'Writing');
+  $('h3').firstChild.textContent = k === 'Writing' ? 'Viết bài hoặc gửi ảnh / file ' : 'Ghi âm hoặc tải file ';
+  $('sAudio').previousElementSibling.textContent = k === 'Writing' ? 'Bài viết' : 'Bài nói';
+  $('otherTopic').placeholder = k === 'Writing' ? 'Đề khác? Dán đề hoặc ghi bài số' : 'Bài khác? Gõ tên bài ở đây';
+  store('spk_skill', k); renderTopics(); summary();
+}
+document.querySelector('.skills').onclick = e => { const b = e.target.closest('[data-s]'); if (b) setSkill(b.dataset.s); };
+function setW(m){
+  st.wmode = m; $('tabType').classList.toggle('on', m==='type'); $('tabFile').classList.toggle('on', m==='file');
+  $('paneType').hidden = m!=='type'; $('paneFile').hidden = m!=='file'; summary();
+}
+$('tabType').onclick = () => setW('type');
+$('tabFile').onclick = () => setW('file');
+$('essay').oninput = () => { goal(); summary(); try { localStorage.setItem('spk_draft', $('essay').value); } catch(e){} };
+function renderFiles(){
+  $('flist').innerHTML = st.files.map((f,i) => `<div class="fi">${f.url ? `<img src="${f.url}" alt="">` : `<div class="ic">${esc(f.ext.toUpperCase())}</div>`}<span>${esc(f.name)} · ${(f.blob.size/1048576).toFixed(1)} MB</span><button type="button" data-x="${i}" aria-label="Bỏ file">×</button></div>`).join('');
+}
+$('flist').onclick = e => { const b = e.target.closest('[data-x]'); if (!b) return; st.files.splice(+b.dataset.x, 1); renderFiles(); summary(); };
+async function shrink(f){
+  if (!f.type.startsWith('image/') || f.size < 900000 || f.type.includes('gif') || f.type.includes('svg')) return f;
+  try {
+    const bmp = await createImageBitmap(f); const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width*k); c.height = Math.round(bmp.height*k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const b = await new Promise(r => c.toBlob(r, 'image/jpeg', .85));
+    return b && b.size < f.size ? new File([b], (f.name.lastIndexOf('.') > 0 ? f.name.slice(0, f.name.lastIndexOf('.')) : f.name) + '.jpg', {type:'image/jpeg'}) : f;
+  } catch(e){ return f; }
+}
+async function addFiles(list){
+  showErr('');
+  for (const raw of list){
+    if (!raw.type.startsWith('image/') && !new RegExp('\\.(pdf|docx?|txt|heic|jpe?g|png)$', 'i').test(raw.name)){ showErr('Chỉ nhận ảnh, Word, PDF hoặc .txt.'); continue; }
+    const f = await shrink(raw);
+    const ext = (f.name.split('.').pop() || 'bin').toLowerCase();
+    st.files.push({blob:f, name:f.name, mime:f.type || 'application/octet-stream', ext, url: f.type.startsWith('image/') ? URL.createObjectURL(f) : ''});
+  }
+  const total = st.files.reduce((a,f) => a + f.blob.size, 0);
+  if (total > MAX){ showErr('Tổng file lớn hơn 25 MB. Bạn bỏ bớt ảnh nhé.'); }
+  renderFiles(); summary();
+}
+$('wfile').onchange = e => { addFiles([...e.target.files]); e.target.value = ''; };
+const wd = $('wdrop');
+wd.ondragover = e => { e.preventDefault(); wd.classList.add('over'); };
+wd.ondragleave = () => wd.classList.remove('over');
+wd.ondrop = e => { e.preventDefault(); wd.classList.remove('over'); addFiles([...e.dataTransfer.files]); };
+function showErr(m){ $('err').textContent = m; $('err').hidden = !m; }
+
+$('classes').onclick = e => { const b = e.target.closest('[data-c]'); if(!b) return; st.cls = b.dataset.c; st.name = ''; st.part = ''; if(!$('otherTopic').value) st.topic = ''; renderClasses(); renderTopics(); summary(); };
+$('names').onclick = e => { const b = e.target.closest('[data-n]'); if(!b) return; st.name = b.dataset.n; store('spk_cls', st.cls); store('spk_name', st.name); renderClasses(); summary(); };
+$('parts').onclick = e => { const b = e.target.closest('[data-p]'); if(!b) return; st.part = b.dataset.p; if(!$('otherTopic').value) st.topic=''; renderTopics(); summary(); };
+$('topics').onclick = e => { const b = e.target.closest('[data-t]'); if(!b) return; st.topic = b.dataset.t; $('otherTopic').value=''; renderTopics(); summary(); };
+$('otherTopic').oninput = e => { const v = e.target.value.trim(); st.topic = v ? 'Đề khác: ' + v : ''; renderTopics(); summary(); };
+
+function setMode(m){
+  st.mode = m; $('tabRec').classList.toggle('on', m==='rec'); $('tabUp').classList.toggle('on', m==='up');
+  $('paneRec').hidden = m!=='rec'; $('paneUp').hidden = m!=='up';
+  st.blob = null; $('recPreview').hidden = true; $('upPreview').hidden = true; $('file').value=''; summary();
+}
+$('tabRec').onclick = () => { if(!rec) setMode('rec'); };
+$('tabUp').onclick = () => { if(!rec) setMode('up'); };
+
+function pickMime(){
+  const c = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'];
+  for (const m of c) if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m;
+  return '';
+}
+async function startRec(){
+  showErr('');
+  if (!navigator.mediaDevices || !window.MediaRecorder){ micFail(); return; }
+  try { stream = await navigator.mediaDevices.getUserMedia({audio:true}); }
+  catch(e){ micFail(); return; }
+  const mime = pickMime();
+  rec = new MediaRecorder(stream, mime ? {mimeType:mime} : undefined);
+  chunks = [];
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const type = rec.mimeType || mime || 'audio/webm';
+    st.blob = new Blob(chunks, {type}); st.mime = type.split(';')[0];
+    st.ext = /mp4/.test(type) ? 'm4a' : /ogg/.test(type) ? 'ogg' : 'webm';
+    st.dur = (Date.now()-t0)/1000;
+    $('recAudio').src = URL.createObjectURL(st.blob); $('recPreview').hidden = false;
+    $('recStatus').textContent = 'Nghe lại bài của bạn bên dưới. Chưa ưng thì bấm Ghi lại.';
+    stream.getTracks().forEach(t => t.stop()); rec = null; summary();
+  };
+  rec.start(1000); t0 = Date.now();
+  $('recBtn').classList.add('live'); $('recBtn').setAttribute('aria-label','Dừng ghi âm');
+  $('recBtn').innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="3"/></svg>';
+  $('recStatus').textContent = 'Đang ghi… bấm lại để dừng.';
+  tick = setInterval(() => { $('timer').textContent = fmt((Date.now()-t0)/1000); }, 250);
+  meter(stream);
+}
+function stopRec(){
+  clearInterval(tick); cancelAnimationFrame(raf);
+  $('meter').querySelectorAll('i').forEach(i => i.style.height = '12%');
+  $('recBtn').classList.remove('live'); $('recBtn').setAttribute('aria-label','Bắt đầu ghi âm');
+  $('recBtn').innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+  if (rec && rec.state !== 'inactive') rec.stop();
+}
+function meter(s){
+  try {
+    const ac = new (window.AudioContext || window.webkitAudioContext)(); const an = ac.createAnalyser();
+    ac.createMediaStreamSource(s).connect(an); an.fftSize = 64; const d = new Uint8Array(an.frequencyBinCount);
+    const bars = [...$('meter').querySelectorAll('i')];
+    const loop = () => { an.getByteFrequencyData(d); bars.forEach((b,i) => { const v = d[i+2]/255; b.style.height = Math.max(12, v*100) + '%'; b.style.opacity = .35 + v*.65; }); raf = requestAnimationFrame(loop); };
+    loop();
+  } catch(e){}
+}
+function micFail(){
+  showErr('Trang chưa dùng được micro trên máy này. Bạn bấm "Tải file" và gửi file ghi âm từ điện thoại (Ghi âm / Voice Memos). Nếu đang mở trong Zalo, hãy mở bằng Chrome hoặc Safari.');
+  setMode('up');
+}
+$('recBtn').onclick = () => { clearInterval(prepT); $('prepTxt').hidden = true; rec ? stopRec() : startRec(); };
+$('redoBtn').onclick = () => { st.blob = null; $('recPreview').hidden = true; $('timer').textContent = '0:00'; $('recStatus').textContent = 'Bấm nút tròn để bắt đầu nói.'; summary(); };
+$('prepBtn').onclick = () => {
+  if (rec) return; let left = 60; $('prepTxt').hidden = false; clearInterval(prepT);
+  const upd = () => { $('prepTxt').textContent = `Ghi ý nhanh… còn ${left}s, hết giờ sẽ tự ghi âm`; };
+  upd(); prepT = setInterval(() => { left--; upd(); if (left <= 0){ clearInterval(prepT); $('prepTxt').hidden = true; startRec(); } }, 1000);
+};
+
+function useFile(f){
+  showErr('');
+  if (!f) return;
+  if (!/^(audio|video)\//.test(f.type) && !/\.(m4a|mp3|wav|aac|ogg|webm|mp4|amr|3gp)$/i.test(f.name)){ showErr('File này không phải file ghi âm.'); return; }
+  if (f.size > MAX){ showErr('File lớn hơn 25 MB. Bạn ghi ngắn lại hoặc chọn file khác nhé.'); return; }
+  st.blob = f; st.fileName = f.name; st.mime = f.type || 'audio/mpeg'; st.ext = (f.name.split('.').pop() || 'm4a').toLowerCase(); st.dur = 0;
+  $('upName').textContent = '✓ ' + f.name; $('upAudio').src = URL.createObjectURL(f); $('upPreview').hidden = false;
+  const a = $('upAudio'); a.onloadedmetadata = () => { if (isFinite(a.duration)) { st.dur = a.duration; summary(); } };
+  summary();
+}
+$('file').onchange = e => useFile(e.target.files[0]);
+const dz = $('drop');
+dz.ondragover = e => { e.preventDefault(); dz.classList.add('over'); };
+dz.ondragleave = () => dz.classList.remove('over');
+dz.ondrop = e => { e.preventDefault(); dz.classList.remove('over'); useFile(e.dataTransfer.files[0]); };
+
+function toB64(blob){
+  return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
+}
+$('submitBtn').onclick = async () => {
+  showErr(''); $('submitBtn').disabled = true; $('prog').hidden = false; $('progBar').style.width = '15%'; $('progTxt').textContent = 'Đang chuẩn bị file…';
+  if (st.skill === 'Writing') { submitW(); return; }
+  try {
+    const data = await toB64(st.blob);
+    $('progBar').style.width = '45%'; $('progTxt').textContent = 'Đang gửi bài cho thầy… đừng tắt trang nhé.';
+    let p = 45; const slow = setInterval(() => { p = Math.min(92, p + 3); $('progBar').style.width = p + '%'; }, 600);
+    google.script.run
+      .withSuccessHandler(r => { clearInterval(slow); $('progBar').style.width = '100%'; finish(r); })
+      .withFailureHandler(err => { clearInterval(slow); $('prog').hidden = true; $('submitBtn').disabled = false; showErr('Chưa gửi được: ' + (err && err.message || err) + ' — bạn bấm Nộp lại nhé.'); })
+      .submitSpeaking({cls:st.cls, name:st.name, part:st.part, topic:st.topic, note:$('note').value.trim(), method:st.mode==='rec'?'record':'upload', duration: st.dur ? fmt(st.dur) : '', mime:st.mime, ext:st.ext, data});
+  } catch(e){ $('prog').hidden = true; $('submitBtn').disabled = false; showErr('Không đọc được file. Bạn thử lại nhé.'); }
+};
+async function submitW(){
+  try {
+    const typed = st.wmode === 'type';
+    const total = typed ? 0 : st.files.reduce((a,f) => a + f.blob.size, 0);
+    if (total > MAX) throw new Error('big');
+    const files = [];
+    if (!typed) for (const f of st.files) files.push({mime:f.mime, ext:f.ext, data: await toB64(f.blob)});
+    $('progBar').style.width = '45%'; $('progTxt').textContent = 'Đang gửi bài cho thầy… đừng tắt trang nhé.';
+    let p = 45; const slow = setInterval(() => { p = Math.min(92, p + 3); $('progBar').style.width = p + '%'; }, 600);
+    google.script.run
+      .withSuccessHandler(r => { clearInterval(slow); $('progBar').style.width = '100%'; try { localStorage.removeItem('spk_draft'); } catch(e){} finish(r); })
+      .withFailureHandler(err => { clearInterval(slow); $('prog').hidden = true; $('submitBtn').disabled = false; showErr('Chưa gửi được: ' + (err && err.message || err) + ' — bạn bấm Nộp lại nhé.'); })
+      .submitWriting({cls:st.cls, name:st.name, part:st.part, topic:st.topic, note:$('note').value.trim(), text: typed ? $('essay').value : '', words: typed ? words($('essay').value) : '', method: st.files.some(f => f.url) ? 'photo' : 'file', files});
+  } catch(e){ $('prog').hidden = true; $('submitBtn').disabled = false; showErr(e.message === 'big' ? 'Tổng file lớn hơn 25 MB. Bạn bỏ bớt ảnh nhé.' : 'Không đọc được file. Bạn thử lại nhé.'); }
+}
+function finish(r){
+  $('form').hidden = true; $('done').hidden = false; $('loadMsg').hidden = true;
+  $('doneTxt').textContent = `${st.name} đã nộp “${st.topic}” lúc ${r && r.time || ''}. Thầy sẽ chấm và nhắn lại nha!`;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const c = document.createElement('div'); c.className = 'conf'; const col = ['#e4d6f8','#d2e8f4','#d3efd5','#f8d8e1','#f8e8a6','#b48ce8'];
+    c.innerHTML = Array.from({length:60}, (_,i) => `<i style="left:${Math.random()*100}%;background:${col[i%6]};animation-delay:${Math.random()*.6}s"></i>`).join('');
+    document.body.appendChild(c); setTimeout(() => c.remove(), 2600);
+  }
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+$('againBtn').onclick = () => {
+  st.topic = ''; $('otherTopic').value = ''; $('note').value = ''; setMode('rec');
+  $('essay').value = ''; st.files = []; renderFiles(); goal();
+  $('timer').textContent = '0:00'; $('recStatus').textContent = 'Bấm nút tròn để bắt đầu nói.'; $('prog').hidden = true;
+  $('done').hidden = true; $('form').hidden = false; renderTopics(); summary();
+};
+
+function boot(cfg){
+  st.cfg = cfg;
+  const c = load('spk_cls'), n = load('spk_name');
+  if (cfg.classes[c]) { st.cls = c; if (cfg.classes[c].includes(n)) st.name = n; }
+  const d = load('spk_draft'); if (d) $('essay').value = d;
+  if (load('spk_skill') === 'Writing') { st.cfg = cfg; setSkill('Writing'); }
+  const total = Object.values(cfg.classes).reduce((a,l) => a + l.length, 0);
+  $('chipCount').textContent = `${Object.keys(cfg.classes).length} lớp · ${total} bạn`;
+  $('loadMsg').hidden = true; $('form').hidden = false;
+  renderClasses(); renderTopics(); summary();
+}
+google.script.run.withSuccessHandler(boot).withFailureHandler(e => { $('loadMsg').className = 'msg err'; $('loadMsg').textContent = 'Không tải được danh sách: ' + (e && e.message || e); }).getConfig();
+}
+</script>
+</body>
+</html>
