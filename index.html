@@ -277,10 +277,11 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const MAX = 25 * 1024 * 1024;
 /* Bài luyện đọc làm trên trang riêng (cùng site). Thêm bài mới: thêm 1 dòng vào đây. for = tên lớp (để trống = mọi lớp). */
 const READING = [
+  {href:'truong/', title:'Bài trên trường – Global Success', desc:'Đọc điền khuyết, đọc hiểu và ngữ pháp theo Unit sách Global Success lớp 7–11. Trang tự chấm, có giải thích.', tags:['Lớp 7–11','97 bộ','23 câu/bộ'], isNew:true, for:'trung học'},
   {href:'doc-cau-dai/', title:'Luyện đọc câu dài – Set 1 (Cam 15)', desc:'30 câu: tìm ý chính và dịch câu dài, chọn bản dịch đúng, từ tham chiếu. Nộp xong xem đáp án và giải thích.', tags:['Cam 15','30 câu','~40 phút'], isNew:true, for:''}
 ];
 function renderReading(){
-  const list = READING.filter(r => !r.for || r.for.split(',').some(x => st.cls.includes(x.trim())));
+  const list = READING.filter(r => !r.for || r.for.split(',').some(x => st.cls.toLowerCase().includes(x.trim().toLowerCase())));
   $('rlist').innerHTML = list.length ? list.map(r => `<a class="rd" href="${esc(r.href)}"><b>${esc(r.title)}</b><small>${esc(r.desc)}</small><span class="tags">${r.isNew?'<span class="tg new">Bài mới</span>':''}${r.tags.map(t => `<span class="tg">${esc(t)}</span>`).join('')}</span><span class="go">Làm bài →</span></a>`).join('')
     : '<div class="empty">Lớp mình chưa có bài đọc nào.</div>';
 }
