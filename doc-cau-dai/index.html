@@ -63,7 +63,7 @@ input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;borde
 </head>
 <body>
 <div class="wrap">
-<div class="top"><b>Mr. Khánh · IELTS</b><span class="chip">Reading</span><span class="chip">Set 1 · Cam 15</span></div>
+<div class="top"><b>Mr. Khánh · IELTS</b><a class="chip" href="../" style="color:#fff;text-decoration:none">← Trang Nộp bài</a><span class="chip">Reading</span><span class="chip">Set 1 · Cam 15</span></div>
 
 <div class="lab" style="margin-top:28px">BTVN · Luyện đọc câu dài</div>
 <h1 style="margin-top:4px">Đọc đúng cả câu, không đoán theo từ khoá</h1>
@@ -135,7 +135,8 @@ q.a.map(function(a,j){return '<span>'+esc(a[0])+' →</span><input type="text" i
 document.querySelectorAll('[data-s]').forEach(function(el){el.value=load(el.dataset.s);el.addEventListener('input',function(){save(el.dataset.s,el.value);upd();});});
 D.d3.forEach(function(q,i){var v=load('m'+i);document.querySelectorAll('input[name=m'+i+']').forEach(function(r){if(r.value===v){r.checked=true;r.parentNode.classList.add('sel');}r.addEventListener('change',function(){save('m'+i,r.value);document.querySelectorAll('input[name=m'+i+']').forEach(function(x){x.parentNode.classList.toggle('sel',x.checked);});upd();});});});
 
-var st={cfg:null,cls:load('cls'),name:load('name'),sent:false};
+function gl(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
+var st={cfg:null,cls:load('cls')||gl('spk_cls'),name:load('name')||gl('spk_name'),sent:false};
 function renderPeople(){
   var cls=Object.keys(st.cfg.classes||{});
   $('classes').innerHTML=cls.map(function(c){return '<button type="button" class="pill'+(c===st.cls?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>';}).join('');
@@ -143,8 +144,8 @@ function renderPeople(){
   $('names').innerHTML=st.cls?list.map(function(n){return '<button type="button" class="pill'+(n===st.name?' on':'')+'" data-n="'+esc(n)+'">'+esc(n)+'</button>';}).join(''):'<span class="muted">Chọn lớp trước nhé.</span>';
   upd();
 }
-$('classes').onclick=function(e){var b=e.target.closest('[data-c]');if(!b)return;st.cls=b.dataset.c;st.name='';save('cls',st.cls);save('name','');renderPeople();};
-$('names').onclick=function(e){var b=e.target.closest('[data-n]');if(!b)return;st.name=b.dataset.n;save('name',st.name);renderPeople();};
+$('classes').onclick=function(e){var b=e.target.closest('[data-c]');if(!b)return;st.cls=b.dataset.c;st.name='';save('cls',st.cls);save('name','');try{localStorage.setItem('spk_cls',st.cls);}catch(e){}renderPeople();};
+$('names').onclick=function(e){var b=e.target.closest('[data-n]');if(!b)return;st.name=b.dataset.n;save('name',st.name);try{localStorage.setItem('spk_name',st.name);}catch(e){}renderPeople();};
 api('getConfig',[]).then(function(c){st.cfg=c;if(!c.classes[st.cls]){st.cls='';st.name='';}else if(c.classes[st.cls].indexOf(st.name)<0)st.name='';renderPeople();}).catch(function(e){$('classes').innerHTML='';var m=$('loadMsg');m.hidden=false;m.textContent='Không tải được danh sách lớp: '+e.message+'. Em tải lại trang nhé.';});
 
 function v(id){var e=$(id);return e?e.value.trim():'';}

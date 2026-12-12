@@ -3,142 +3,141 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nộp bài Writing & Speaking</title>
+<title>Nộp bài · Mr. Khánh IELTS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg1:#e7eef7;--bg2:#f2ecf9;--card:#fff;--glass:rgba(255,255,255,.66);
-  --ink:#15151a;--muted:#6d6c78;--line:#e8e5ef;--dark:#121216;
-  --lav:#e4d6f8;--sky:#d2e8f4;--mint:#d3efd5;--pink:#f8d8e1;--butter:#f8e8a6;
-  --rt:#8457c6;--ok:#36a165;--bad:#d24f6b;
-  --shadow:0 24px 60px -30px rgba(40,25,90,.35);
+  --navy:#0F172A;--acc:#0369A1;--acc-h:#075985;--acc-s:#E0F2FE;--hi:#854D0E;--hi-s:#FEF3C7;
+  --page:#F8FAFC;--card:#FFFFFF;--mut-bg:#EEF2F6;--ink:#020617;--muted:#475569;--line:#E2E8F0;--on-acc:#FFFFFF;
+  --ok:#15803D;--ok-s:#DCFCE7;--bad:#B91C1C;--bad-s:#FEE2E2;
+  --sh:0 1px 2px rgba(15,23,42,.06),0 8px 24px -12px rgba(15,23,42,.18);
+  --serif:"Source Serif 4",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root{
-  --bg1:#14131a;--bg2:#1b1724;--card:#201d29;--glass:rgba(32,29,41,.7);
-  --ink:#f1eff7;--muted:#a6a3b4;--line:#34303f;--dark:#0b0b0e;
-  --lav:#3b3054;--sky:#22394b;--mint:#224331;--pink:#4b2b37;--butter:#4b4122;
-  --rt:#b58cf0;--ok:#6fd49b;--bad:#ff8aa3;--shadow:0 24px 60px -30px rgba(0,0,0,.7);
+  --navy:#1E293B;--acc:#38BDF8;--acc-h:#7DD3FC;--acc-s:#0C2A3F;--hi:#FACC15;--hi-s:#3A2E0B;
+  --page:#0B1220;--card:#111A2E;--mut-bg:#1B2638;--ink:#E2E8F0;--muted:#94A3B8;--line:#243049;--on-acc:#0B1220;
+  --ok:#4ADE80;--ok-s:#0F2E1C;--bad:#F87171;--bad-s:#3A1414;
 }}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-html{background:var(--bg2)}
-body{font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);min-height:100vh;overflow-x:clip;
-  background:radial-gradient(600px 380px at 0% 0%,var(--sky),transparent 70%),radial-gradient(600px 380px at 100% 0%,var(--lav),transparent 70%),linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed}
-.wrap{max-width:860px;margin:0 auto;padding:14px 14px 48px;display:grid;gap:16px}
-.top{background:var(--dark);color:#fff;border-radius:28px;padding:12px 14px 12px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 40px -22px rgba(20,10,50,.6);flex-wrap:wrap}
-.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#e4d6f8,#f8d8e1 55%,#f8e8a6);display:grid;place-items:center;color:#121216;font:900 18px "Zen Maru Gothic","Be Vietnam Pro",system-ui,sans-serif;flex:none}
-.top h1{margin:0;font-size:1.12rem;font-weight:800;letter-spacing:-.02em;flex:1;white-space:nowrap}
+body{font:16px/26px var(--sans);color:var(--ink);background:var(--page);min-height:100vh;overflow-x:clip}
+.wrap{max-width:880px;margin:0 auto;padding:12px 16px 56px;display:grid;gap:16px}
+.top{background:var(--navy);color:#fff;border-radius:16px;padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{margin:0;font:600 19px/26px var(--serif);flex:1;white-space:nowrap}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{background:#ffffff14;border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:600;white-space:nowrap}
-.hello{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:999px;padding:8px 18px 8px 8px;width:fit-content;max-width:100%;box-shadow:var(--shadow);font-weight:600}
-.hello .av{width:32px;height:32px;font-size:14px}
-.card{border-radius:30px;padding:22px clamp(16px,3.5vw,28px);display:grid;gap:14px}
-.c1{background:var(--sky)}.c2{background:var(--lav)}.c3{background:var(--mint)}.c4{background:var(--card);box-shadow:var(--shadow)}
-.h{display:flex;align-items:center;gap:10px;margin:0;font-size:1.15rem;font-weight:800;letter-spacing:-.01em}
-.h::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--rt);flex:none}
-.h small{margin-left:auto;font-size:.8rem;font-weight:600;color:var(--muted)}
-.hint{margin:-6px 0 0;color:var(--muted);font-size:.9rem}
+.chip{background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.intro{padding:12px 2px 0}
+.lab{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc)}
+.intro h2{font:600 32px/40px var(--serif);margin:4px 0 4px}
+.intro p{margin:0;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:24px;display:grid;gap:14px}
+.h{display:flex;align-items:baseline;gap:10px;margin:0;font:600 22px/30px var(--serif);position:relative;padding-top:12px}
+.h::before{content:"";position:absolute;top:0;left:0;width:24px;height:3px;border-radius:2px;background:var(--acc)}
+.h small{margin-left:auto;font:600 12px var(--sans);letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.hint{margin:-6px 0 0;color:var(--muted);font-size:14px}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{appearance:none;border:1.5px solid transparent;background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;font:600 .95rem "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;transition:transform .15s,background .15s}
-.pill:hover{transform:translateY(-1px)}
-.pill:focus-visible,.btn:focus-visible,.topic:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--rt);outline-offset:2px}
-.pill.on{background:var(--dark);color:#fff}
-.names .pill{background:rgba(255,255,255,.7)}
-.names .pill.on{background:var(--dark);color:#fff}
-@media (prefers-color-scheme:dark){.names .pill{background:rgba(255,255,255,.08)}.pill.on,.names .pill.on{background:#f1eff7;color:#121216}}
-.empty{color:var(--muted);font-size:.92rem;padding:4px 2px}
+.pill{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;font:600 15px var(--sans);cursor:pointer;transition:border-color .15s,background .15s}
+.pill:hover{border-color:var(--acc)}
+.pill.on{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.pill:focus-visible,.btn:focus-visible,.topic:focus-visible,.sk:focus-visible,.rd:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.empty{color:var(--muted);font-size:14px;padding:4px 2px}
 .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
-.topic{appearance:none;text-align:left;border:0;border-radius:18px;padding:12px 14px;background:rgba(255,255,255,.72);color:var(--ink);font:600 .95rem/1.35 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;min-height:52px;transition:transform .15s}
-@media (prefers-color-scheme:dark){.topic{background:rgba(255,255,255,.07)}}
-.topic:hover{transform:translateY(-1px)}
-.topic.on{background:var(--dark);color:#fff}
-@media (prefers-color-scheme:dark){.topic.on{background:#f1eff7;color:#121216}}
+.topic{appearance:none;text-align:left;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card);color:var(--ink);font:500 15px/22px var(--sans);cursor:pointer;min-height:52px;transition:border-color .15s}
+.topic:hover{border-color:var(--acc)}
+.topic.on{border-color:var(--acc);background:var(--acc-s);box-shadow:0 0 0 1px var(--acc);font-weight:600}
 .other{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-input[type=text],textarea{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:12px 14px;font:16px "Be Vietnam Pro",system-ui,sans-serif}
+input[type=text],textarea{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;font:16px/24px var(--sans)}
 textarea{min-height:84px;resize:vertical}
-.seg{display:inline-flex;background:var(--dark);border-radius:999px;padding:4px;gap:4px;width:fit-content}
-.seg button{appearance:none;border:0;background:transparent;color:#fff;border-radius:999px;padding:9px 18px;min-height:40px;font:700 .92rem "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}
-.seg button.on{background:var(--mint);color:#121216}
-@media (prefers-color-scheme:dark){.seg button.on{background:#d3efd5}}
-.rec{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:rgba(255,255,255,.6);border-radius:24px;padding:18px}
-@media (prefers-color-scheme:dark){.rec{background:rgba(255,255,255,.05)}}
-.big{width:96px;height:96px;border-radius:50%;border:0;background:var(--dark);color:#fff;cursor:pointer;display:grid;place-items:center;position:relative;transition:transform .15s}
-.big:hover{transform:scale(1.03)}
-.big svg{width:38px;height:38px}
-.big.live{background:var(--bad)}
-.big.live::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid var(--bad);opacity:.5;animation:pulse 1.4s infinite}
+.seg{display:inline-flex;background:var(--mut-bg);border-radius:10px;padding:4px;gap:4px;width:fit-content}
+.seg button{appearance:none;border:0;background:transparent;color:var(--muted);border-radius:8px;padding:8px 16px;min-height:40px;font:600 15px var(--sans);cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.rec{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--mut-bg);border-radius:16px;padding:20px}
+.big{width:88px;height:88px;border-radius:50%;border:0;background:var(--navy);color:#fff;cursor:pointer;display:grid;place-items:center;position:relative}
+@media (prefers-color-scheme:dark){.big{background:var(--acc);color:var(--on-acc)}}
+.big svg{width:34px;height:34px}
+.big.live{background:var(--bad);color:#fff}
+.big.live::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--bad);opacity:.5;animation:pulse 1.4s infinite}
 @keyframes pulse{from{transform:scale(.92);opacity:.6}to{transform:scale(1.18);opacity:0}}
-.timer{font:900 clamp(2rem,6vw,2.8rem)/1 "Zen Maru Gothic","Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums}
-.status{color:var(--muted);font-weight:600;font-size:.92rem;margin-top:4px}
-.meter{display:flex;gap:4px;align-items:flex-end;height:30px;margin-top:10px}
-.meter i{flex:1;max-width:10px;border-radius:6px;background:var(--rt);opacity:.35;height:12%;transition:height .08s}
+.timer{font:600 clamp(2rem,6vw,2.6rem)/1 var(--serif);font-variant-numeric:tabular-nums}
+.status{color:var(--muted);font-weight:500;font-size:14px;margin-top:4px}
+.meter{display:flex;gap:4px;align-items:flex-end;height:28px;margin-top:10px}
+.meter i{flex:1;max-width:8px;border-radius:4px;background:var(--acc);opacity:.35;height:12%;transition:height .08s}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.btn{appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;min-height:44px;font:700 .93rem "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;transition:transform .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn.main{background:var(--dark);color:#fff;border-color:transparent}
-@media (prefers-color-scheme:dark){.btn.main{background:#f1eff7;color:#121216}}
-.btn.xl{min-height:58px;padding:14px 30px;font-size:1.05rem;width:100%}
-.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
-.prep{background:var(--butter);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.9rem}
+.btn{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:10px 18px;min-height:44px;font:600 15px var(--sans);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.main{background:var(--navy);color:#fff;border-color:transparent}
+.btn.main:hover{background:var(--acc-h);color:#fff}
+@media (prefers-color-scheme:dark){.btn.main{background:var(--acc);color:var(--on-acc)}.btn.main:hover{background:var(--acc-h);color:var(--on-acc)}}
+.btn.xl{min-height:56px;padding:14px 28px;font-size:16px;font-weight:700;width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.prep{background:var(--acc-s);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
 audio{width:100%;height:44px}
-.drop{border:2px dashed color-mix(in srgb,var(--ink) 25%,transparent);border-radius:24px;padding:26px 18px;text-align:center;background:rgba(255,255,255,.5);cursor:pointer;display:grid;gap:6px;justify-items:center}
-@media (prefers-color-scheme:dark){.drop{background:rgba(255,255,255,.04)}}
-.drop.over{background:var(--card)}
-.drop b{font-size:1.02rem}
-.drop span{color:var(--muted);font-size:.88rem}
-.sum{display:grid;gap:6px}
-.sum div{display:flex;gap:10px;background:color-mix(in srgb,var(--lav) 55%,transparent);border-radius:14px;padding:9px 14px;font-size:.93rem}
-.sum div b{flex:none;width:76px;color:var(--muted);font-weight:600}
-.sum div span{font-weight:700;overflow-wrap:anywhere}
-.msg{border-radius:18px;padding:12px 16px;font-weight:600;font-size:.93rem}
-.msg.err{background:var(--pink);color:var(--ink)}
-.msg.info{background:var(--butter)}
-.bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b48ce8,#f2a7bd);transition:width .3s}
-.done{text-align:center;justify-items:center;padding:34px 22px}
-.done .tick{width:78px;height:78px;border-radius:50%;background:var(--mint);display:grid;place-items:center;animation:pop .45s ease}
-.done .tick svg{width:40px;height:40px;stroke:var(--ok)}
-.done h2{margin:6px 0 0;font:900 1.6rem "Zen Maru Gothic","Be Vietnam Pro",system-ui,sans-serif}
+.drop{border:1px dashed color-mix(in srgb,var(--muted) 60%,transparent);border-radius:16px;padding:26px 18px;text-align:center;background:var(--mut-bg);cursor:pointer;display:grid;gap:4px;justify-items:center}
+.drop.over{border-color:var(--acc);background:var(--acc-s)}
+.drop b{font-size:16px}
+.drop span{color:var(--muted);font-size:14px}
+.sum{display:grid;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sum div{display:flex;gap:12px;padding:10px 14px;font-size:15px;border-top:1px solid var(--line)}
+.sum div:first-child{border-top:0}
+.sum div:nth-child(even){background:var(--mut-bg)}
+.sum div b{flex:none;width:84px;color:var(--muted);font-weight:600;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding-top:1px}
+.sum div span{font-weight:600;overflow-wrap:anywhere}
+.msg{border-radius:10px;padding:12px 16px;font-weight:600;font-size:15px}
+.msg.err{background:var(--bad-s);color:var(--bad)}
+.msg.info{background:var(--mut-bg);color:var(--muted)}
+.bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.done{text-align:center;justify-items:center;padding:40px 24px}
+.done .tick{width:72px;height:72px;border-radius:50%;background:var(--ok-s);display:grid;place-items:center;animation:pop .45s ease}
+.done .tick svg{width:36px;height:36px;stroke:var(--ok)}
+.done h2{margin:6px 0 0;font:600 28px/36px var(--serif)}
 .done p{margin:0;color:var(--muted)}
-@keyframes pop{0%{transform:scale(.5)}70%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.06)}100%{transform:scale(1)}}
 .conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.conf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:3px;animation:fall 1.8s ease-in forwards}
+.conf i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:fall 1.8s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
 [hidden]{display:none!important}
-.skills{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sk{appearance:none;border:2px solid transparent;border-radius:22px;padding:14px 16px;text-align:left;cursor:pointer;color:var(--ink);font:700 1rem/1.3 "Be Vietnam Pro",system-ui,sans-serif;display:grid;gap:2px;transition:transform .15s}
-.sk small{font-weight:500;font-size:.82rem;color:var(--muted)}
-.sk:hover{transform:translateY(-1px)}
-.sk.sp{background:var(--sky)}.sk.wr{background:var(--butter)}
-.sk.on{border-color:var(--dark);box-shadow:0 10px 24px -14px rgba(20,10,50,.5)}
-@media (prefers-color-scheme:dark){.sk.on{border-color:#f1eff7}}
-.essay{min-height:260px;line-height:1.6}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sk{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:14px 16px;text-align:left;cursor:pointer;color:var(--ink);font:600 16px/22px var(--sans);display:grid;gap:4px;transition:border-color .15s}
+.sk .ic{width:32px;height:32px;border-radius:8px;background:var(--acc-s);color:var(--acc);display:grid;place-items:center;margin-bottom:4px}
+.sk .ic svg{width:18px;height:18px}
+.sk small{font-weight:400;font-size:13px;line-height:19px;color:var(--muted)}
+.sk:hover{border-color:var(--acc)}
+.sk.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc);background:var(--acc-s)}
+.sk.on .ic{background:var(--acc);color:var(--on-acc)}
+.essay{min-height:260px;line-height:1.65}
 .wc{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.wc b{font:900 1.3rem "Zen Maru Gothic","Be Vietnam Pro",system-ui,sans-serif}
-.goal{background:rgba(255,255,255,.7);border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:700}
-.goal.ok{background:var(--mint);color:var(--ink)}
-@media (prefers-color-scheme:dark){.goal{background:rgba(255,255,255,.08)}}
+.wc b{font:600 22px var(--serif)}
+.goal{background:var(--mut-bg);color:var(--muted);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.goal.ok{background:var(--ok-s);color:var(--ok)}
 .flist{display:grid;gap:6px}
-.fi{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.7);border-radius:16px;padding:8px 10px}
-@media (prefers-color-scheme:dark){.fi{background:rgba(255,255,255,.06)}}
-.fi img{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none}
-.fi .ic{width:44px;height:44px;border-radius:10px;background:var(--lav);display:grid;place-items:center;font-weight:800;font-size:.75rem;flex:none}
-.fi span{flex:1;font-weight:600;font-size:.9rem;overflow-wrap:anywhere}
-.fi button{appearance:none;border:0;background:transparent;color:var(--muted);font-size:1.2rem;cursor:pointer;width:36px;height:36px;border-radius:50%}
-.c3.w{background:color-mix(in srgb,var(--butter) 70%,var(--card))}
+.fi{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.fi img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none}
+.fi .ic{width:44px;height:44px;border-radius:8px;background:var(--acc-s);color:var(--acc);display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.fi span{flex:1;font-weight:500;font-size:14px;overflow-wrap:anywhere}
+.fi button{appearance:none;border:0;background:transparent;color:var(--muted);font-size:20px;cursor:pointer;width:36px;height:36px;border-radius:50%}
+.rlist{display:grid;gap:10px}
+.rd{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);background:var(--card);transition:border-color .15s}
+.rd:hover{border-color:var(--acc)}
+.rd b{font:600 19px/26px var(--serif)}
+.rd small{color:var(--muted);font-size:14px;line-height:21px;grid-column:1}
+.rd .go{grid-row:1/span 3;grid-column:2;color:var(--acc);font-weight:600;font-size:15px;white-space:nowrap}
+.rd .tags{display:flex;gap:6px;flex-wrap:wrap;grid-column:1}
+.tg{background:var(--acc-s);color:var(--ink);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+.tg.new{background:var(--hi-s);color:var(--hi)}
+@media (max-width:600px){.card{padding:16px}.rec{grid-template-columns:1fr;justify-items:center;text-align:center}.meter{justify-content:center}.topics{grid-template-columns:1fr}.skills{grid-template-columns:1fr}.sk{grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.sk .ic{grid-row:1/span 2;margin:0}.intro h2{font-size:26px;line-height:34px}.rd{grid-template-columns:1fr}.rd .go{grid-row:auto;grid-column:1}}
 @media (max-width:480px){.tag{display:none}}
-@media (max-width:600px){.rec{grid-template-columns:1fr;justify-items:center;text-align:center}.meter{justify-content:center}.top h1{font-size:1rem}.topics{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="av">話</div>
-    <h1>Nộp bài</h1>
-    <div class="chips"><span class="chip tag">Writing · Speaking</span><span class="chip" id="chipCount">Đang tải…</span></div>
+    <h1>Mr. Khánh · IELTS</h1>
+    <div class="chips"><span class="chip tag">Speaking · Writing · Reading</span><span class="chip" id="chipCount">Đang tải…</span></div>
   </header>
+  <div class="intro"><div class="lab">Bài tập về nhà</div><h2>Nộp bài cho thầy</h2><p>Chọn tên, chọn kỹ năng và đề, rồi nộp ngay trên trang này.</p></div>
 
   <div id="loadMsg" class="msg info">Đang tải danh sách lớp và đề…</div>
 
@@ -152,9 +151,11 @@ audio{width:100%;height:44px}
     <section class="card c2">
       <h2 class="h">Bạn nộp bài gì? <small>Bước 2</small></h2>
       <div class="skills" role="group" aria-label="Kỹ năng">
-        <button type="button" class="sk sp on" data-s="Speaking">🎙 Speaking / Đọc bài<small>Ghi âm hoặc gửi file ghi âm</small></button>
-        <button type="button" class="sk wr" data-s="Writing">✍️ Writing<small>Gõ bài, chụp ảnh hoặc gửi file</small></button>
+        <button type="button" class="sk sp on" data-s="Speaking"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>Speaking / Đọc bài<small>Ghi âm hoặc gửi file ghi âm</small></button>
+        <button type="button" class="sk wr" data-s="Writing"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></span>Writing<small>Gõ bài, chụp ảnh hoặc gửi file</small></button>
+        <button type="button" class="sk rdg" data-s="Reading"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2V5z"/><path d="M20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2V5z"/></svg></span>Reading<small>Làm bài luyện đọc ngay trên trang</small></button>
       </div>
+      <div id="readBox" hidden style="display:grid;gap:10px"><p class="hint" style="margin:0">Bấm vào bài thầy giao để làm. Làm xong bấm "Nộp bài cho thầy" ở cuối trang bài đó.</p><div class="rlist" id="rlist"></div></div>
       <div class="pills" id="parts" role="group" aria-label="Part"></div>
       <div class="topics" id="topics"></div>
       <div class="other">
@@ -166,8 +167,8 @@ audio{width:100%;height:44px}
       <h2 class="h" id="h3">Ghi âm hoặc tải file <small>Bước 3</small></h2>
       <div id="speakBox" style="display:grid;gap:14px">
       <div class="seg" role="tablist">
-        <button type="button" id="tabRec" class="on" role="tab">🎙 Ghi âm</button>
-        <button type="button" id="tabUp" role="tab">⬆ Tải file</button>
+        <button type="button" id="tabRec" class="on" role="tab">Ghi âm</button>
+        <button type="button" id="tabUp" role="tab">Tải file</button>
       </div>
 
       <div id="paneRec" style="display:grid;gap:12px">
@@ -182,12 +183,12 @@ audio{width:100%;height:44px}
           </div>
         </div>
         <div class="row" id="prepRow">
-          <button type="button" class="btn" id="prepBtn">⏳ Chuẩn bị 1 phút (Part 2)</button>
+          <button type="button" class="btn" id="prepBtn">Chuẩn bị 1 phút (Part 2)</button>
           <span class="prep" id="prepTxt" hidden></span>
         </div>
         <div id="recPreview" hidden style="display:grid;gap:8px">
           <audio id="recAudio" controls></audio>
-          <div class="row"><button type="button" class="btn" id="redoBtn">↺ Ghi lại</button></div>
+          <div class="row"><button type="button" class="btn" id="redoBtn">Ghi lại</button></div>
         </div>
       </div>
 
@@ -206,8 +207,8 @@ audio{width:100%;height:44px}
 
       <div id="writeBox" hidden style="display:grid;gap:14px">
         <div class="seg" role="tablist">
-          <button type="button" id="tabType" class="on" role="tab">⌨ Gõ bài</button>
-          <button type="button" id="tabFile" role="tab">📷 Ảnh / file</button>
+          <button type="button" id="tabType" class="on" role="tab">Gõ bài</button>
+          <button type="button" id="tabFile" role="tab">Ảnh / file</button>
         </div>
         <div id="paneType" style="display:grid;gap:10px">
           <textarea id="essay" class="essay" placeholder="Gõ hoặc dán bài viết của bạn vào đây…" aria-label="Bài viết"></textarea>
@@ -224,7 +225,7 @@ audio{width:100%;height:44px}
       </div>
     </section>
 
-    <section class="card c4">
+    <section class="card c4" id="step4">
       <h2 class="h">Kiểm tra & nộp <small>Bước 4</small></h2>
       <div class="sum">
         <div><b>Học sinh</b><span id="sName">—</span></div>
@@ -274,6 +275,15 @@ window.onerror=function(m,u,l,c){var e=document.getElementById('loadMsg');if(e){
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAX = 25 * 1024 * 1024;
+/* Bài luyện đọc làm trên trang riêng (cùng site). Thêm bài mới: thêm 1 dòng vào đây. for = tên lớp (để trống = mọi lớp). */
+const READING = [
+  {href:'doc-cau-dai/', title:'Luyện đọc câu dài – Set 1 (Cam 15)', desc:'30 câu: tìm ý chính và dịch câu dài, chọn bản dịch đúng, từ tham chiếu. Nộp xong xem đáp án và giải thích.', tags:['Cam 15','30 câu','~40 phút'], isNew:true, for:''}
+];
+function renderReading(){
+  const list = READING.filter(r => !r.for || r.for.split(',').some(x => st.cls.includes(x.trim())));
+  $('rlist').innerHTML = list.length ? list.map(r => `<a class="rd" href="${esc(r.href)}"><b>${esc(r.title)}</b><small>${esc(r.desc)}</small><span class="tags">${r.isNew?'<span class="tg new">Bài mới</span>':''}${r.tags.map(t => `<span class="tg">${esc(t)}</span>`).join('')}</span><span class="go">Làm bài →</span></a>`).join('')
+    : '<div class="empty">Lớp mình chưa có bài đọc nào.</div>';
+}
 const st = {cfg:null, cls:'', name:'', skill:'Speaking', part:'', topic:'', mode:'rec', blob:null, mime:'', ext:'', dur:0, fileName:'', wmode:'type', files:[]};
 let rec = null, stream = null, chunks = [], t0 = 0, tick = null, raf = null, prepT = null;
 
@@ -327,6 +337,9 @@ function goal(){
 function setSkill(k){
   if (rec) return;
   st.skill = k; st.part = ''; st.topic = ''; $('otherTopic').value = '';
+  const R = k === 'Reading';
+  $('readBox').hidden = !R; $('parts').hidden = R; $('topics').hidden = R; document.querySelector('.other').hidden = R; $('step3').hidden = R; $('step4').hidden = R;
+  if (R){ document.querySelectorAll('.sk').forEach(b => b.classList.toggle('on', b.dataset.s === k)); renderReading(); store('spk_skill', k); return; }
   document.querySelectorAll('.sk').forEach(b => b.classList.toggle('on', b.dataset.s === k));
   $('speakBox').hidden = k !== 'Speaking'; $('writeBox').hidden = k !== 'Writing';
   $('step3').classList.toggle('w', k === 'Writing');
@@ -376,7 +389,7 @@ wd.ondragleave = () => wd.classList.remove('over');
 wd.ondrop = e => { e.preventDefault(); wd.classList.remove('over'); addFiles([...e.dataTransfer.files]); };
 function showErr(m){ $('err').textContent = m; $('err').hidden = !m; }
 
-$('classes').onclick = e => { const b = e.target.closest('[data-c]'); if(!b) return; st.cls = b.dataset.c; st.name = ''; st.part = ''; if(!$('otherTopic').value) st.topic = ''; renderClasses(); renderTopics(); summary(); };
+$('classes').onclick = e => { const b = e.target.closest('[data-c]'); if(!b) return; st.cls = b.dataset.c; st.name = ''; st.part = ''; if(!$('otherTopic').value) st.topic = ''; store('spk_cls', st.cls); renderClasses(); renderTopics(); if (st.skill === 'Reading') renderReading(); summary(); };
 $('names').onclick = e => { const b = e.target.closest('[data-n]'); if(!b) return; st.name = b.dataset.n; store('spk_cls', st.cls); store('spk_name', st.name); renderClasses(); summary(); };
 $('parts').onclick = e => { const b = e.target.closest('[data-p]'); if(!b) return; st.part = b.dataset.p; if(!$('otherTopic').value) st.topic=''; renderTopics(); summary(); };
 $('topics').onclick = e => { const b = e.target.closest('[data-t]'); if(!b) return; st.topic = b.dataset.t; $('otherTopic').value=''; renderTopics(); summary(); };
@@ -499,7 +512,7 @@ function finish(r){
   $('form').hidden = true; $('done').hidden = false; $('loadMsg').hidden = true;
   $('doneTxt').textContent = `${st.name} đã nộp “${st.topic}” lúc ${r && r.time || ''}. Thầy sẽ chấm và nhắn lại nha!`;
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const c = document.createElement('div'); c.className = 'conf'; const col = ['#e4d6f8','#d2e8f4','#d3efd5','#f8d8e1','#f8e8a6','#b48ce8'];
+    const c = document.createElement('div'); c.className = 'conf'; const col = ['#0369A1','#38BDF8','#0F172A','#FACC15','#15803D','#E0F2FE'];
     c.innerHTML = Array.from({length:60}, (_,i) => `<i style="left:${Math.random()*100}%;background:${col[i%6]};animation-delay:${Math.random()*.6}s"></i>`).join('');
     document.body.appendChild(c); setTimeout(() => c.remove(), 2600);
   }
@@ -517,7 +530,7 @@ function boot(cfg){
   const c = load('spk_cls'), n = load('spk_name');
   if (cfg.classes[c]) { st.cls = c; if (cfg.classes[c].includes(n)) st.name = n; }
   const d = load('spk_draft'); if (d) $('essay').value = d;
-  if (load('spk_skill') === 'Writing') { st.cfg = cfg; setSkill('Writing'); }
+  const sk0 = load('spk_skill'); if (sk0 === 'Writing' || sk0 === 'Reading') setSkill(sk0);
   const total = Object.values(cfg.classes).reduce((a,l) => a + l.length, 0);
   $('chipCount').textContent = `${Object.keys(cfg.classes).length} lớp · ${total} bạn`;
   $('loadMsg').hidden = true; $('form').hidden = false;
