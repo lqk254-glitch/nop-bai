@@ -86,7 +86,7 @@ input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px;borde
 
 <section id="home">
 <h1>Bài trên trường</h1>
-<p class="sub">Đọc điền khuyết, đọc hiểu và ngữ pháp theo Unit sách Global Success. Mỗi bộ 23 câu, làm xong trang tự chấm và có giải thích.</p>
+<p class="sub">Mỗi tuần con làm 1 bộ theo lộ trình của thầy: đọc điền khuyết, đọc hiểu và ngữ pháp theo sách Global Success (23 câu). Làm xong trang tự chấm và có giải thích.</p>
 <div class="card">
 <label class="f" style="margin-top:0">Tên con</label><div class="pills" id="names"><span class="muted">Đang tải danh sách…</span></div>
 <div id="gradeRow" hidden><label class="f">Con học lớp mấy?</label><div class="pills" id="grades"></div></div>
@@ -126,7 +126,7 @@ function key(s,q){for(var a=0;a<4;a++)if((a*7+q.n*3+s.no)%29===q.k)return a;retu
 function gradeOf(n){var m=String(n).match(/(\d{1,2})\s*$/);return m&&+m[1]>=6&&+m[1]<=12?+m[1]:0;}
 function sk(id){return 'gs_'+st.name+'_'+id;}
 
-fetch('config.json?v='+Date.now()).then(function(r){return r.json();}).then(function(c){st.cfg=c;}).catch(function(){});
+var cfgP=fetch('config.json?v='+Date.now()).then(function(r){return r.json();}).then(function(c){st.cfg=c;}).catch(function(){});
 api('getConfig',[]).then(function(c){
   var k=Object.keys(c.classes).filter(function(x){return /trung h/i.test(x);})[0];
   st.cls=k||''; var list=c.classes[k]||[];
@@ -145,19 +145,25 @@ function pick(n){
 $('grades').onclick=function(e){var b=e.target.closest('[data-g]');if(!b)return;ls('gs_grade_'+st.name,b.dataset.g);pick(st.name);};
 function loadGrade(g){
   st.grade=g; $('sets').innerHTML='<p class="muted">Đang tải bộ bài lớp '+g+'…</p>';
-  fetch('g'+g+'.json?v=3').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){if(st.grade!==g)return;st.data=d;renderSets();}).catch(function(){if(st.grade===g)$('sets').innerHTML='<p class="msg err">Chưa tải được bộ bài lớp '+g+'. Con tải lại trang nhé.</p>';});
+  fetch('g'+g+'.json?v=3').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){if(st.grade!==g)return;st.data=d;cfgP.then(renderSets);}).catch(function(){if(st.grade===g)$('sets').innerHTML='<p class="msg err">Chưa tải được bộ bài lớp '+g+'. Con tải lại trang nhé.</p>';});
 }
 function status(s){var r=ls(sk(s.id)+'_score');return r?JSON.parse(r):null;}
+function weekNo(){var s=new Date((st.cfg.start||'2026-12-14')+'T00:00:00+07:00'),n=new Date();return Math.max(1,Math.floor((n-s)/(7*864e5))+1);}
+function wRange(w){var s=new Date((st.cfg.start||'2026-12-14')+'T00:00:00+07:00');s=new Date(s.getTime()+(w-1)*7*864e5);var e=new Date(s.getTime()+6*864e5);var f=function(d){return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2);};return f(s)+' – '+f(e);}
+function card(s,label,cls){var r=status(s),tot=s.parts.reduce(function(a,p){return a+p.q.length;},0);
+  var stt=r?'<span class="st ok">Đã nộp · '+r.c+'/'+r.t+'</span>':'<span class="st go">Làm bài →</span>';
+  return '<button class="set'+(cls||'')+'" data-id="'+s.id+'"><b>'+label+'Bộ '+s.no+' – '+esc(s.title)+'</b><small>'+s.units.map(function(u){return 'Unit '+u;}).join(' · ')+' · '+tot+' câu'+(s.parts[2]?' · Ngữ pháp: '+esc(s.parts[2].title.replace(/\s*\(\d+ câu\)/,'')):'')+'</small>'+stt+'</button>';}
 function renderSets(){
-  var d=st.data.slice().sort(function(a,b){return Math.min.apply(0,a.units)-Math.min.apply(0,b.units)||a.no-b.no;});
-  var cur=(st.cfg.units||{})[st.grade]||[];
-  var hit=function(s){return s.units.some(function(u){return cur.indexOf(u)>=0;});};
-  var groups=cur.length?[['Unit đang học ('+cur.map(function(u){return 'Unit '+u;}).join(', ')+')',d.filter(hit)],['Ôn tập các Unit khác',d.filter(function(s){return !hit(s);})]]:[['Tất cả bộ bài lớp '+st.grade+' (xếp theo Unit)',d]];
-  var nextId=(groups[0][1].concat(groups[1]?groups[1][1]:[]).filter(function(s){return !status(s);})[0]||{}).id;
-  $('sets').innerHTML=groups.map(function(G){if(!G[1].length)return '';return '<h2>'+esc(G[0])+'</h2><div class="list">'+G[1].map(function(s){
-    var r=status(s), tot=s.parts.reduce(function(a,p){return a+p.q.length;},0);
-    var stt=r?'<span class="st ok">Đã làm · '+r.c+'/'+r.t+'</span>':(s.id===nextId?'<span class="st go">Làm tiếp bộ này →</span>':'<span class="st no">Chưa làm</span>');
-    return '<button class="set'+(s.id===nextId?' next':'')+'" data-id="'+s.id+'"><b>Bộ '+s.no+' – '+esc(s.title)+'</b><small>'+s.units.map(function(u){return 'Unit '+u;}).join(' · ')+' · '+tot+' câu'+(s.parts[2]?' · Ngữ pháp: '+esc(s.parts[2].title.replace(/\s*\(\d+ câu\)/,'')):'')+'</small>'+stt+'</button>';}).join('')+'</div>';}).join('');
+  var byNo={};st.data.forEach(function(s){byNo[s.no]=s;});
+  var plan=((st.cfg.plan||{})[st.grade]||[]).map(function(n){return byNo[n];}).filter(Boolean);
+  if(!plan.length){$('sets').innerHTML='<p class="muted">Thầy chưa xếp lộ trình cho lớp '+st.grade+'.</p>';return;}
+  var w=Math.min(weekNo(),plan.length), cur=plan[w-1], owe=plan.slice(0,w-1).filter(function(s){return !status(s);});
+  var h='<h2>Bài tuần này</h2><p class="sub">Tuần '+w+' · '+wRange(w)+' · hạn nộp Chủ nhật</p><div class="list">'+card(cur,'',' next')+'</div>';
+  if(owe.length) h+='<h2>Bài tuần trước con chưa nộp</h2><div class="list">'+owe.map(function(s){return card(s,'');}).join('')+'</div>';
+  h+='<details style="margin-top:28px"><summary class="muted" style="cursor:pointer;font-weight:600">Xem lộ trình cả kỳ ('+plan.length+' tuần)</summary><div class="list" style="margin-top:12px">'+plan.map(function(s,i){var k=i+1;
+    if(k<=w) return card(s,'Tuần '+k+' · ');
+    return '<div class="set" style="cursor:default;opacity:.6"><b>Tuần '+k+' · Bộ '+s.no+' – '+esc(s.title)+'</b><small>'+wRange(k)+' · '+s.units.map(function(u){return 'Unit '+u;}).join(' · ')+'</small><span class="st no">Mở vào tuần '+k+'</span></div>';}).join('')+'</div></details>';
+  $('sets').innerHTML=h;
 }
 $('sets').onclick=function(e){var b=e.target.closest('[data-id]');if(!b)return;openSet(st.data.filter(function(s){return s.id===b.dataset.id;})[0]);};
 function openSet(s){
