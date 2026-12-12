@@ -145,7 +145,7 @@ function pick(n){
 $('grades').onclick=function(e){var b=e.target.closest('[data-g]');if(!b)return;ls('gs_grade_'+st.name,b.dataset.g);pick(st.name);};
 function loadGrade(g){
   st.grade=g; $('sets').innerHTML='<p class="muted">Đang tải bộ bài lớp '+g+'…</p>';
-  fetch('g'+g+'.json').then(function(r){return r.json();}).then(function(d){st.data=d;renderSets();});
+  fetch('g'+g+'.json?v=3').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){if(st.grade!==g)return;st.data=d;renderSets();}).catch(function(){if(st.grade===g)$('sets').innerHTML='<p class="msg err">Chưa tải được bộ bài lớp '+g+'. Con tải lại trang nhé.</p>';});
 }
 function status(s){var r=ls(sk(s.id)+'_score');return r?JSON.parse(r):null;}
 function renderSets(){
