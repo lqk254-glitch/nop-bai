@@ -123,5 +123,22 @@
    10
   ]
  },
- "tasks": []
+ "tasks": [
+  {
+   "id": "sp-happy-day",
+   "title": "Speaking · A happy day in your life",
+   "type": "speaking",
+   "for": "",
+   "due": "2026-12-22",
+   "prompt": "**Describe a happy day in your life.** Ghi âm 1–2 phút bằng tiếng Anh, nói lần lượt:\n• Đó là ngày nào, con ở đâu, đi cùng ai?\n• Hôm đó đã xảy ra chuyện gì? (kể theo thứ tự: first, then, after that…)\n• Vì sao ngày đó làm con vui đến vậy?\nMẹo: kể chuyện quá khứ nên dùng thì quá khứ đơn (went, saw, felt…). Trước khi ghi âm, con ghi nhanh 3–4 từ khoá ra giấy rồi nói, đừng đọc bài viết sẵn."
+  },
+  {
+   "id": "sp-proud",
+   "title": "Speaking · A time you felt proud of yourself",
+   "type": "speaking",
+   "for": "",
+   "due": "2026-12-22",
+   "prompt": "**Describe a time you felt proud of yourself.** Ghi âm 1–2 phút bằng tiếng Anh, nói lần lượt:\n• Chuyện xảy ra khi nào, ở đâu?\n• Con đã làm được việc gì, có khó khăn gì phải vượt qua?\n• Mọi người xung quanh phản ứng thế nào?\n• Vì sao con thấy tự hào về bản thân?\nMẹo: dùng thì quá khứ đơn và vài cụm hay như *work hard*, *give up*, *achieve my goal*, *I was really proud of myself because…*"
+  }
+ ]
 }
