@@ -1,5 +1,5 @@
 {
- "note": "Lộ trình mỗi khối: mỗi tuần 1 bộ, tuần chạy từ thứ Tư đến hạn nộp thứ Ba (tuần 1: 16/12–22/12). 'done' = bộ đã giao trước đây. 'extra': bài kèm mỗi tuần, mặc định tuần lẻ Writing, tuần chẵn Speaking; ghi đè bằng extra[khối][tuần]={type:'writing'|'speaking', prompt:'...'}. Claude sửa file này khi thầy báo.",
+ "note": "Lộ trình mỗi khối: mỗi tuần 1 bộ, tuần chạy thứ Tư → hạn thứ Ba (tuần 1: 16/12–22/12). 'done' = bộ đã giao trước đây. 'tasks' = bài thầy giao thêm (Claude thêm khi thầy gửi): {id, title, type:'writing'|'speaking', prompt, for:'7,8' hoặc tên học sinh, để trống = cả lớp, due:'YYYY-MM-DD'}.",
  "start": "2026-12-16",
  "perWeek": 1,
  "done": {
@@ -123,5 +123,5 @@
    10
   ]
  },
- "extra": {}
+ "tasks": []
 }
