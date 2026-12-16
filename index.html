@@ -86,6 +86,7 @@ audio{width:100%;height:44px}
 .msg{border-radius:10px;padding:12px 16px;font-weight:600;font-size:15px}
 .msg.err{background:var(--bad-s);color:var(--bad)}
 .msg.info{background:var(--mut-bg);color:var(--muted)}
+.msg.link{background:var(--acc-s,#e8f0fe);color:var(--ink,#0f2a4a);border-left:4px solid var(--acc,#2563eb)}
 .bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
 .done{text-align:center;justify-items:center;padding:40px 24px}
@@ -140,6 +141,7 @@ audio{width:100%;height:44px}
   <div class="intro"><h2>Bài tập về nhà</h2><p>Chọn tên, chọn kỹ năng và đề, rồi nộp ngay trên trang này.</p></div>
 
   <div id="loadMsg" class="msg info">Đang tải danh sách lớp và đề…</div>
+  <div id="linkMsg" class="msg link" hidden></div>
 
   <main id="form" hidden style="display:grid;gap:16px">
     <section class="card c1">
@@ -526,6 +528,33 @@ $('againBtn').onclick = () => {
   $('done').hidden = true; $('form').hidden = false; renderTopics(); summary();
 };
 
+/* Link mở thẳng bài: ?lop=<tên lớp>&kn=Writing|Speaking|Reading&bai=<tên bài ở cột E Kho> */
+function applyLink(){
+  let p; try { p = new URLSearchParams(location.search); } catch(e){ return; }
+  const lop = (p.get('lop') || '').trim(), kn = (p.get('kn') || '').trim(), bai = (p.get('bai') || '').trim();
+  if (!lop && !kn && !bai) return;
+  const low = x => String(x).toLowerCase().split(' ').filter(Boolean).join(' ');
+  const cls = Object.keys(st.cfg.classes);
+  if (lop){
+    const c = cls.find(x => x === lop) || cls.find(x => low(x).includes(low(lop)));
+    if (c && c !== st.cls){ st.cls = c; if (!st.cfg.classes[c].includes(st.name)) st.name = ''; store('spk_cls', c); }
+  }
+  if (['Writing','Speaking','Reading'].includes(kn)) setSkill(kn);
+  let found = null;
+  if (bai && kn !== 'Reading' && st.cls){
+    const mine = st.cfg.topics.filter(forClass).filter(t => low(t.title).includes(low(bai)));
+    found = mine.find(t => String(t.part).startsWith('⭐')) || mine[0] || null;
+    if (found){ st.part = found.part; st.topic = found.title; $('otherTopic').value = ''; }
+  }
+  renderClasses(); renderTopics(); summary();
+  const m = $('linkMsg');
+  if (found) m.textContent = 'Bài thầy giao: ' + found.title + '. Đề đã được chọn sẵn, em bấm vào tên mình ở Bước 1 rồi làm bài ở Bước 3.';
+  else if (bai && kn !== 'Reading') m.textContent = 'Thầy giao bài: ' + bai + '. Nếu không thấy đề này trong danh sách, em gõ tên bài vào ô "Bài khác" ở Bước 2.';
+  else if (kn === 'Reading') m.textContent = 'Em bấm tên mình ở Bước 1, rồi chọn bài đọc thầy giao ở Bước 2.';
+  else return;
+  m.hidden = false;
+  setTimeout(() => { const el = st.name ? $('step3') : m; if (el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'}); }, 150);
+}
 function boot(cfg){
   st.cfg = cfg;
   const c = load('spk_cls'), n = load('spk_name');
@@ -536,6 +565,7 @@ function boot(cfg){
   $('chipCount').textContent = `${Object.keys(cfg.classes).length} lớp · ${total} bạn`;
   $('loadMsg').hidden = true; $('form').hidden = false;
   renderClasses(); renderTopics(); summary();
+  applyLink();
 }
 google.script.run.withSuccessHandler(boot).withFailureHandler(e => { $('loadMsg').className = 'msg err'; $('loadMsg').textContent = 'Không tải được danh sách: ' + (e && e.message || e); }).getConfig();
 }
